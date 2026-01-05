@@ -1,0 +1,30 @@
+Page({
+  data:{
+    current:{role:'user',label:'普通用户',desc:'可浏览/下单/发布二手',perm:'下单、发布、基础售后'},
+    roles:[
+      {role:'merchant',label:'商家',desc:'可发布商品/服务，查看订单',perm:'商家发布、订单管理、售后响应',status:'可申请',canApply:true},
+      {role:'staff',label:'内部人员',desc:'内部业务权限，需内部审核',perm:'内部数据与流程权限',status:'需内部审核',canApply:true},
+      {role:'user',label:'普通用户',desc:'基础下单/发布权限',perm:'下单、发布',status:'已拥有',canApply:false,hint:'当前身份'}
+    ],
+    roleOptions:['商家','内部人员','普通用户'],
+    form:{}
+  },
+  iName(e){this.setData({form:{...this.data.form,name:e.detail.value}})},
+  iPhone(e){this.setData({form:{...this.data.form,phone:e.detail.value}})},
+  iRole(e){this.setData({form:{...this.data.form,role:this.data.roleOptions[e.detail.value]}})},
+  iNote(e){this.setData({form:{...this.data.form,note:e.detail.value}})},
+  apply(e){
+    const role = e.currentTarget.dataset.role;
+    wx.showToast({title:`申请${role}`,icon:'none'});
+  },
+  submit(){
+    if(!this.data.form.name||!this.data.form.phone||!this.data.form.role){
+      wx.showToast({title:'请完善姓名/手机号/身份',icon:'none'});return;
+    }
+    const list = (wx.getStorageSync('identityApplyList')||[]);
+    list.push({...this.data.form,time:Date.now()});
+    wx.setStorageSync('identityApplyList',list);
+    wx.showToast({title:'已提交',icon:'success'});
+    setTimeout(()=>{wx.navigateBack({delta:1});},800);
+  }
+})

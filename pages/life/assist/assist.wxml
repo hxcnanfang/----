@@ -1,0 +1,80 @@
+<navigation-bar title="园区事务协助" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="assist-container">
+    <view class="card">
+      <view class="card-title">说明</view>
+      <view class="card-desc">
+        <view>如在园区或日常生活中遇到实际问题，可在此提交，经核实后统一协调处理。</view>
+        <view class="warn">这是“事务协助”，不是客服、不是投诉、不是论坛。</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">允许提交</view>
+      <view class="list">
+        <view>• 园区设施问题（设备、环境、安全）</view>
+        <view>• 工作环境问题（照明、噪音、卫生）</view>
+        <view>• 生活协助类问题（住宿、餐饮相关）</view>
+        <view>• 与园区相关的其他实际问题</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">禁止提交</view>
+      <view class="list forbid">
+        <view>• 与园区无关的社会问题</view>
+        <view>• 情绪宣泄、辱骂、攻击个人</view>
+        <view>• 重复、恶意提交</view>
+        <view>• 已明确不在处理范围内的问题</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">用户规则</view>
+      <view class="list">
+        <view>• 所有注册用户均可提交</view>
+        <view>• 提交内容仅本人和管理员可见</view>
+        <view>• 不支持查看他人提交 / 评论 / 点赞 / 转发</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">提交问题</view>
+      <view class="form">
+        <view class="form-row">
+          <text class="label">问题类型</text>
+          <picker mode="selector" range="{{typeOptions}}" bindchange="onTypeChange">
+            <view class="picker">{{form.type || '请选择（必选）'}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <text class="label">问题描述</text>
+          <textarea class="textarea" placeholder="请描述问题、位置、影响" bindinput="onDesc" />
+        </view>
+        <view class="form-row">
+          <text class="label">图片</text>
+          <view class="uploader">
+            <view class="upload-btn" bindtap="chooseImage">上传 (可选)</view>
+            <view class="thumb" wx:if="{{form.image}}"><image src="{{form.image}}" mode="aspectFill"></image></view>
+          </view>
+        </view>
+        <button type="primary" bindtap="submit">提交</button>
+      </view>
+      <view class="note">本内容仅用于内部处理，请如实填写。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">处理机制（内部）</view>
+      <view class="list">
+        <view>• 管理员可查看全部提交</view>
+        <view>• 每条事务标记状态：已收到 / 处理中 / 已处理</view>
+        <view>• 管理备注仅内部可见，不向用户承诺处理时效</view>
+      </view>
+      <view class="list forbid">
+        <view>禁止在此处理人事纠纷、投诉个人、对外展示任何提交内容</view>
+      </view>
+    </view>
+
+    <view class="bottom-note">统一入口 · 集中记录 · 经核实后协调处理</view>
+  </view>
+</scroll-view>

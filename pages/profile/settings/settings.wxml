@@ -1,0 +1,16 @@
+<!-- 设置 -->
+<navigation-bar title="设置" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="cells">
+      <view class="cell" bindtap="toggleCert">
+        <text class="cell-icon">✅</text>
+        <text class="cell-text">认证客户：{{isCertified ? '是' : '否'}}</text>
+      </view>
+      <view class="cell" bindtap="logout">
+        <text class="cell-icon">🚪</text>
+        <text class="cell-text">退出登录（占位）</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,9 @@
+@import "../../home/home.wxss";
+.search{ display:flex; align-items:center; padding:10px 12px; background:#f5f6f7; border-radius:999px; color:#999; }
+.search .search-icon{ margin-right:6px }
+.waterfall{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.wf-col{ display:flex; flex-direction:column; gap:12px }
+.wf-card{ background:#fff; border:1px solid #eee; border-radius:12px; padding:10px }
+.wf-img{ width:100% }
+.wf-name{ margin-top:6px; font-weight:600; color:#222 }
+.wf-meta{ color:#999; font-size:12px; margin:4px 0 8px }

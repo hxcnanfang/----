@@ -1,0 +1,14 @@
+{
+  "libVersion": "3.13.0",
+  "projectname": "%E9%87%91%E8%B7%AF%E7%94%9F%E6%B4%BB",
+  "setting": {
+    "urlCheck": false,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true
+  }
+}

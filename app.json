@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/feeds/feeds",
+    "pages/store/store",
+    "pages/life/life",
+    "pages/profile/profile",
+    "pages/products/products",
+    "pages/product-detail/product-detail",
+    "pages/catering/catering",
+    "pages/feeds/article-detail/article-detail",
+    "pages/feeds/event-detail/event-detail",
+    "pages/life/market/market",
+    "pages/life/market/publish/publish",
+    "pages/life/jobs/jobs",
+    "pages/life/assist/assist",
+    "pages/life/suggest/suggest",
+    "pages/life/cooperate/it/it",
+    "pages/life/bill/bill",
+    "pages/life/errand/errand",
+    "pages/life/cooperate/repair/repair",
+    "pages/life/cooperate/material/material",
+    "pages/life/cooperate/labor/labor",
+    "pages/profile/orders/orders",
+    "pages/profile/addresses/addresses",
+    "pages/profile/service/service",
+    "pages/profile/settings/settings",
+    "pages/profile/devices/devices",
+    "pages/profile/my-posts/my-posts",
+    "pages/profile/identity/identity"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "金路生活",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#0056b3",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "position": "bottom",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/feeds/feeds", "text": "动态" },
+      { "pagePath": "pages/store/store", "text": "商城" },
+      { "pagePath": "pages/life/life", "text": "生活" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredPrivateInfos": ["getLocation"]
+}

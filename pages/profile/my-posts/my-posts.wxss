@@ -1,0 +1,4 @@
+@import "../../home/home.wxss";
+.post-card{ background:#fff; border:1px solid #eee; border-radius:12px; padding:12px; margin-bottom:12px }
+.post-title{ font-weight:600; color:#222 }
+.post-meta{ color:#999; font-size:12px; margin-top:4px }

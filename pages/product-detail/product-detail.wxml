@@ -1,0 +1,47 @@
+<navigation-bar title="产品详情" back="{{true}}"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 产品头图轮播 -->
+    <swiper class="product-gallery" indicator-dots circular>
+      <block wx:for="{{gallery}}" wx:key="*this">
+        <swiper-item>
+          <view class="gallery-item" style="background: {{item}}"></view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <!-- 产品基本信息 -->
+    <view class="product-header">
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-model">型号: {{product.model}}</text>
+      <text class="product-desc">{{product.desc}}</text>
+    </view>
+
+    <!-- 技术参数 -->
+    <view class="section">
+      <text class="section-title">技术参数</text>
+      <view class="specs-table">
+        <view class="spec-row" wx:for="{{specs}}" wx:key="label">
+          <text class="spec-label">{{item.label}}</text>
+          <text class="spec-value">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 应用案例 -->
+    <view class="section">
+      <text class="section-title">应用案例</text>
+      <view class="case-list">
+        <view class="case-item" wx:for="{{useCases}}" wx:key="title">
+          <text class="case-title">{{item.title}}</text>
+          <text class="case-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部固定按钮 -->
+    <view class="bottom-bar">
+      <button class="contact-btn" bindtap="contactSales">联系销售获取报价</button>
+    </view>
+  </view>
+</scroll-view>

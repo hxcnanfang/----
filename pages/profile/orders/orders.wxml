@@ -1,0 +1,19 @@
+<!-- 我的订单 -->
+<navigation-bar title="我的订单" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="tabs">
+      <view class="tab-item {{tab==='mall'?'active':''}}" data-k="mall" bindtap="switchTab">商城订单</view>
+      <view class="tab-item {{tab==='canteen'?'active':''}}" data-k="canteen" bindtap="switchTab">餐饮订单</view>
+      <view class="tab-item {{tab==='life'?'active':''}}" data-k="life" bindtap="switchTab">生活订单</view>
+      <view class="tab-item {{tab==='points'?'active':''}}" data-k="points" bindtap="switchTab">积分订单</view>
+    </view>
+
+    <block wx:for="{{orders[tab]}}" wx:key="id">
+      <view class="order-card">
+        <view class="order-title">{{item.title}}</view>
+        <view class="order-meta">{{item.time}} · {{item.status}}</view>
+      </view>
+    </block>
+  </view>
+</scroll-view>

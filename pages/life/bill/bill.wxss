@@ -1,0 +1,4 @@
+@import "../../home/home.wxss";
+.form-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px }
+.label{ width:86px; color:#666 }
+.input{ flex:1; background:#fff; border:1px solid #eee; border-radius:8px; padding:8px 10px }

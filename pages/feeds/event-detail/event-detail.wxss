@@ -1,0 +1,7 @@
+@import "../../home/home.wxss";
+
+.poster{width:100%;border-radius:12px;overflow:hidden}
+.event-title{font-size:18px;font-weight:700;margin-top:10px;color:#222}
+.event-time{color:#999;font-size:12px;margin-top:6px}
+.event-desc{color:#333;line-height:1.8;margin-top:12px;white-space:pre-wrap}
+.btns{margin-top:12px}

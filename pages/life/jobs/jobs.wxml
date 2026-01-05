@@ -1,0 +1,48 @@
+<navigation-bar title="岗位应聘" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="jobs-container">
+    <view class="card">
+      <view class="card-title">招聘须知</view>
+      <view class="card-content">
+        <view>• 基本要求：18-45周岁，身体健康，无违法记录，服从管理与岗位调配。</view>
+        <view>• 班制与时间：长白班/两班倒（8-12h），月休4-6天，具体以车间排班为准。</view>
+        <view>• 薪资结构：计时/计件+绩效+加班费，试用期合格后调整；夜班津贴按厂规执行。</view>
+        <view>• 食宿安排：提供工作餐，宿舍按厂区安排，水电按实际或定额收取。</view>
+        <view>• 用工规范：依法签订劳动合同，按规定缴纳社保；严格执行安全生产制度。</view>
+        <view>• 入职资料：身份证原件及复印件、1寸照片2张，必要上岗证（如电工证/焊工证/叉车证）。</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">招聘岗位（示例）</view>
+      <view class="card-list">
+        <view class="job-item">• 数控车床/加工中心操作工：会看图/量具，能倒班优先。</view>
+        <view class="job-item">• 机修/设备维护：有设备保养与故障处理经验。</view>
+        <view class="job-item">• 焊工/钳工：有相关从业经验与证件者优先。</view>
+        <view class="job-item">• 质检/PMC/仓管：熟悉来料/过程/成品检验流程或物料管理。</view>
+        <view class="job-item">• 行政/文员/司机/后勤：责任心强，执行规范。</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">在线投递</view>
+      <view class="form">
+        <view class="form-row"><text class="label">姓名</text><input class="input" placeholder="请输入" bindinput="iName"/></view>
+        <view class="form-row"><text class="label">性别</text><picker mode="selector" range="{{sexOptions}}" bindchange="iSex"><view class="picker">{{form.sex||'请选择'}}</view></picker></view>
+        <view class="form-row"><text class="label">年龄</text><input class="input" type="number" placeholder="例如：28" bindinput="iAge"/></view>
+        <view class="form-row"><text class="label">联系方式</text><input class="input" placeholder="手机/微信" bindinput="iContact"/></view>
+        <view class="form-row"><text class="label">应聘岗位</text><picker mode="selector" range="{{jobOptions}}" bindchange="iJob"><view class="picker">{{form.job||'请选择岗位'}}</view></picker></view>
+        <view class="form-row"><text class="label">学历</text><picker mode="selector" range="{{eduOptions}}" bindchange="iEdu"><view class="picker">{{form.edu||'请选择'}}</view></picker></view>
+        <view class="form-row"><text class="label">工作年限</text><input class="input" type="number" placeholder="如：3" bindinput="iYears"/></view>
+        <view class="form-row"><text class="label">期望薪资(¥)</text><input class="input" type="number" placeholder="如：7000" bindinput="iSalary"/></view>
+        <view class="form-row"><text class="label">能否倒班</text><picker mode="selector" range="{{yesNo}}" bindchange="iShift"><view class="picker">{{form.shift||'请选择'}}</view></picker></view>
+        <view class="form-row"><text class="label">持证情况</text><input class="input" placeholder="如：电工证/焊工证/叉车证" bindinput="iCert"/></view>
+        <view class="form-row"><text class="label">健康/住宿</text><input class="input" placeholder="健康状况/是否需住宿" bindinput="iHealth"/></view>
+        <view class="form-row"><text class="label">到岗时间</text><input class="input" placeholder="例如：随时/一周内" bindinput="iStart"/></view>
+        <button class="submit" type="primary" bindtap="submit">提交投递</button>
+      </view>
+    </view>
+
+    <view class="bottom-note">提交后我们将在1-3个工作日内与您联系</view>
+  </view>
+</scroll-view>

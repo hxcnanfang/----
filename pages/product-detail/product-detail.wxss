@@ -1,0 +1,137 @@
+@import '../home/home.wxss';
+
+.product-gallery {
+  width: 100%;
+  height: 300px;
+}
+
+.gallery-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-header {
+  padding: 20px 16px;
+  background: #fff;
+  border-bottom: 8px solid #f5f5f5;
+}
+
+.product-name {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.product-model {
+  display: block;
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.product-desc {
+  display: block;
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.section {
+  padding: 20px 16px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16px;
+  padding-left: 10px;
+  border-left: 4px solid #0056b3;
+}
+
+.specs-table {
+  background: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.spec-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-item {
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 3px solid #0056b3;
+}
+
+.case-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.case-desc {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: #fff;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.contact-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0056b3 0%, #004494 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  height: 48px;
+  line-height: 48px;
+  border: none;
+}

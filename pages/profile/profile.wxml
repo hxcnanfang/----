@@ -1,0 +1,189 @@
+<!-- 我的 Profile - 胖东来/美团风格 -->
+<navigation-bar title="👤 我的" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="profile-container">
+
+    <!-- ========== 第一屏：用户信息 + 高频快捷入口 ========== -->
+    <view class="section section-user">
+      <!-- 用户卡片 -->
+      <view class="user-card">
+        <image class="user-avatar" src="{{user.avatarUrl}}" bindtap="goProfile"></image>
+        <view class="user-detail">
+          <view class="user-name">{{user.nickName}}</view>
+          <view class="user-level">
+            <text class="level-tag {{user.isVip ? 'vip' : 'normal'}}">{{user.isVip ? '会员' : '普通'}}</text>
+            <text class="member-level">{{user.level}}</text>
+          </view>
+          <view class="member-code">会员码: {{user.memberCode}}</view>
+        </view>
+        <view class="edit-btn" bindtap="goSettings">
+          <text>编辑</text>
+        </view>
+      </view>
+
+      <!-- 订单和购物车快捷入口 -->
+      <view class="quick-entry">
+        <view class="entry-item" bindtap="goOrders">
+          <view class="entry-badge {{orders.unshipped > 0 ? 'active' : ''}}">{{orders.unshipped}}</view>
+          <view class="entry-icon">📦</view>
+          <view class="entry-label">待发货</view>
+        </view>
+        <view class="entry-item" bindtap="goOrders">
+          <view class="entry-badge {{orders.unreceived > 0 ? 'active' : ''}}">{{orders.unreceived}}</view>
+          <view class="entry-icon">🚚</view>
+          <view class="entry-label">待收货</view>
+        </view>
+        <view class="entry-item" bindtap="goOrders">
+          <view class="entry-badge {{orders.completed > 0 ? 'active' : ''}}">{{orders.completed}}</view>
+          <view class="entry-icon">✅</view>
+          <view class="entry-label">已完成</view>
+        </view>
+        <view class="entry-item" bindtap="goCart">
+          <view class="entry-badge {{cart > 0 ? 'active' : ''}}">{{cart}}</view>
+          <view class="entry-icon">🛒</view>
+          <view class="entry-label">购物车</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 第二屏：核心资产 ========== -->
+    <view class="section">
+      <view class="section-title">我的资产</view>
+      <view class="assets-grid">
+        <view class="asset-card" bindtap="goPoints">
+          <view class="asset-icon">🪙</view>
+          <view class="asset-value">{{assets.points}}</view>
+          <view class="asset-name">积分</view>
+        </view>
+        <view class="asset-card" bindtap="goBalance">
+          <view class="asset-icon">💳</view>
+          <view class="asset-value">{{assets.balance}}</view>
+          <view class="asset-name">账户余额</view>
+        </view>
+        <view class="asset-card" bindtap="goCoupons">
+          <view class="asset-icon">🎟️</view>
+          <view class="asset-value">{{assets.coupons}}</view>
+          <view class="asset-name">优惠券</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 资产中心（平台感） ========== -->
+    <view class="section">
+      <view class="section-title">资产中心 · 平台身份</view>
+      <view class="hub-grid">
+        <view class="hub-item" bindtap="goOrders">
+          <view class="hub-icon">📑</view>
+          <view class="hub-text">我的订单（全站）</view>
+          <view class="hub-desc">商城 / 食堂 / 服务单</view>
+        </view>
+        <view class="hub-item" bindtap="goMyPosts">
+          <view class="hub-icon">📝</view>
+          <view class="hub-text">我的发布</view>
+          <view class="hub-desc">动态 / 二手 / 协作</view>
+        </view>
+        <view class="hub-item" bindtap="goIdentity">
+          <view class="hub-icon">🛡️</view>
+          <view class="hub-text">我的权限 / 身份</view>
+          <view class="hub-desc">普通 · 商家 · 内部</view>
+        </view>
+        <view class="hub-item" bindtap="goService">
+          <view class="hub-icon">🤝</view>
+          <view class="hub-text">联系 / 售后 / 服务</view>
+          <view class="hub-desc">报修 · 咨询 · 工单</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 我的提交（个人行为） ========== -->
+    <view class="section">
+      <view class="section-title">我的提交</view>
+      <view class="settings-list">
+        <view class="settings-item" bindtap="goRecruit">
+          <text class="settings-icon">💼</text>
+          <text class="settings-text">岗位应聘</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 第三屏：核心服务 ========== -->
+    <view class="section">
+      <view class="section-title">我的服务</view>
+      <view class="service-grid">
+        <view class="service-item" bindtap="goDevices" wx:if="{{isCertified}}">
+          <view class="service-icon">🧩</view>
+          <view class="service-text">我的设备</view>
+        </view>
+        <view class="service-item" bindtap="goAddresses">
+          <view class="service-icon">📍</view>
+          <view class="service-text">地址管理</view>
+        </view>
+        <view class="service-item" bindtap="goService">
+          <view class="service-icon">🛠️</view>
+          <view class="service-text">售后服务</view>
+        </view>
+        <view class="service-item" bindtap="goMyPosts">
+          <view class="service-icon">💬</view>
+          <view class="service-text">我的帖子</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 第四屏：其他功能 ========== -->
+    <view class="section">
+      <view class="section-title">更多功能</view>
+      <view class="settings-list">
+        <view class="settings-item" bindtap="goSettings">
+          <text class="settings-icon">⚙️</text>
+          <text class="settings-text">账户设置</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="settings-item" bindtap="goAbout">
+          <text class="settings-icon">ℹ️</text>
+          <text class="settings-text">关于我们</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="settings-item" bindtap="logout">
+          <text class="settings-icon">🚪</text>
+          <text class="settings-text">退出登录</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部空白 -->
+    <view class="bottom-spacer"></view>
+
+  </view>
+</scroll-view>
+
+<!-- 购物车侧滑面板（我的页内直接查看） -->
+<view class="cart-mask" wx:if="{{cartVisible}}" bindtap="closeCart"></view>
+<view class="cart-panel" wx:if="{{cartVisible}}">
+  <view class="cart-panel-header">
+    <text>我的购物车</text>
+    <text class="cart-close" bindtap="closeCart">×</text>
+  </view>
+  <scroll-view class="cart-list" scroll-y>
+    <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+      <view class="ci-name">{{item.name}}</view>
+      <view class="ci-ctrl">
+        <text class="ci-price">¥{{item.price}}</text>
+        <view class="ci-qty">
+          <text class="qty-btn" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="-1">-</text>
+          <text class="qty-num">{{item.quantity}}</text>
+          <text class="qty-btn" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="1">+</text>
+        </view>
+      </view>
+    </view>
+    <view class="cart-empty" wx:if="{{!cartItems.length}}">购物车空空如也</view>
+  </scroll-view>
+  <view class="cart-panel-footer">
+    <view class="cp-summary">
+      <text class="cp-label">合计</text>
+      <text class="cp-value">¥{{cartTotalPrice}}</text>
+    </view>
+    <view class="cp-btn" bindtap="checkout">去结算</view>
+  </view>
+</view>

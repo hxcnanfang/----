@@ -1,0 +1,9 @@
+<!-- 文章详情 -->
+<navigation-bar title="公司要闻" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="article-title">{{article.title}}</view>
+    <view class="article-meta">{{article.category}} · {{article.date}}</view>
+    <view class="article-content">{{article.content}}</view>
+  </view>
+</scroll-view>

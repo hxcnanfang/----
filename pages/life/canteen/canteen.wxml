@@ -1,0 +1,16 @@
+<!-- 金路食堂 -->
+<navigation-bar title="金路食堂" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="page-title">今日菜单</view>
+    <view class="menu-list">
+      <block wx:for="{{menu}}" wx:key="id">
+        <view class="menu-item">
+          <view class="menu-name">{{item.name}}</view>
+          <view class="menu-meta">{{item.cal}} kcal · {{item.tag}}</view>
+          <button size="mini" type="primary" data-id="{{item.id}}" bindtap="order">点餐</button>
+        </view>
+      </block>
+    </view>
+  </view>
+</scroll-view>

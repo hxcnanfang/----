@@ -1,0 +1,101 @@
+<!-- 生活服务 - 三组结构（刚需 / 协作 / 流转） -->
+<view class="life-container">
+  <!-- 顶部说明区（固定） -->
+  <view class="top-explain">
+    <view class="explain-title">生活服务</view>
+    <view class="explain-sub">工厂园区 · 工作场景配套服务</view>
+    <view class="explain-desc">面向员工、到厂人员及注册用户</view>
+  </view>
+  <!-- 第一组：园区刚需（高频） -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">园区刚需服务</text>
+      <text class="section-sub">工作期间高频使用的基础服务</text>
+    </view>
+    <view class="tile-grid">
+      <view class="tile" bindtap="goCatering">
+        <view class="tile-icon food">🍚</view>
+        <view class="tile-text">智慧食堂</view>
+        <view class="tile-desc">员工 & 注册用户下单</view>
+        <view class="tile-enter">›</view>
+      </view>
+      <view class="tile" bindtap="goBill">
+        <view class="tile-icon bill">🧾</view>
+        <view class="tile-text">生活缴费</view>
+        <view class="tile-desc">消费记录 / 内部账单</view>
+        <view class="tile-enter">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第二组：生产协作（业务相关） -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">生产协作服务</text>
+      <text class="section-sub">围绕机械业务的协作与支持服务</text>
+    </view>
+    <view class="tile-grid">
+      <view class="tile" bindtap="goRepair">
+        <view class="tile-icon repair">🔧</view>
+        <view class="tile-text">维修 / 安装协作</view>
+        <view class="tile-desc">面向园区及合作方</view>
+        <view class="tile-enter">›</view>
+      </view>
+      <view class="tile" bindtap="goITService">
+        <view class="tile-icon it">💻</view>
+        <view class="tile-text">网络 / 软件服务</view>
+        <view class="tile-desc">网络运维 · 系统与软件</view>
+        <view class="tile-enter">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第三组：园区流转（低频但合理） -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">园区内部流转</text>
+      <text class="section-sub">园区内部人员之间的流转与交流</text>
+    </view>
+    <view class="tile-grid">
+      <view class="tile" bindtap="goMarket">
+        <view class="tile-icon material">♻️</view>
+        <view class="tile-text">二手置换</view>
+        <view class="tile-desc">园区内部流转</view>
+        <view class="tile-enter">›</view>
+      </view>
+      <view class="tile" bindtap="goErrand">
+        <view class="tile-icon errand">🛵</view>
+        <view class="tile-text">园区跑腿</view>
+        <view class="tile-desc">园区内差事代办</view>
+        <view class="tile-enter">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第四组：园区内部事务（内部管理） -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">园区内部事务</text>
+      <text class="section-sub">提交问题与建议，仅内部可见</text>
+    </view>
+    <view class="tile-grid">
+      <view class="tile" bindtap="goAssist">
+        <view class="tile-icon assist">🛡️</view>
+        <view class="tile-text">园区事务协助</view>
+        <view class="tile-desc">统一入口 · 集中处理</view>
+        <view class="tile-enter">›</view>
+      </view>
+      <view class="tile" bindtap="goSuggest">
+        <view class="tile-icon suggest">💡</view>
+        <view class="tile-text">园区改进建议</view>
+        <view class="tile-desc">收集想法 · 评估参考</view>
+        <view class="tile-enter">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 页面底部说明（公司感） -->
+  <view class="bottom-note">
+    本页面功能仅限园区及相关协作场景使用 · 更多服务将围绕园区与生产场景逐步开放
+  </view>
+</view>

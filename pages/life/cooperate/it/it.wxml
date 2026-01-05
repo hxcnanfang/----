@@ -1,0 +1,25 @@
+<navigation-bar title="网络/软件服务" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="it-container">
+    <view class="card">
+      <view class="card-title">服务目录</view>
+      <view class="card-content">
+        <view>• 网络与弱电：网络布线、WiFi覆盖、交换机/网关设置、监控接入。</view>
+        <view>• 终端与外设：电脑维护、系统安装、打印机/扫描枪调试。</view>
+        <view>• 业务系统：ERP/MES/WMS/条码系统部署与对接。</view>
+        <view>• 网站与小程序：官网/活动页/小程序开发与升级维护。</view>
+        <view>• 数据与安全：备份策略、权限策略、基础安全加固。</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="card-title">协作联系</view>
+      <view class="form">
+        <view class="form-row"><text class="label">联系人</text><input class="input" placeholder="您的称呼" bindinput="iName"/></view>
+        <view class="form-row"><text class="label">联系方式</text><input class="input" placeholder="手机/微信" bindinput="iContact"/></view>
+        <view class="form-row"><text class="label">需求摘要</text><textarea class="textarea" placeholder="简述场景、设备型号、希望完成时间" bindinput="iBrief"></textarea></view>
+        <button type="primary" bindtap="submit">提交需求</button>
+      </view>
+    </view>
+    <view class="bottom-note">提交后我们将在1个工作日内回电沟通</view>
+  </view>
+</scroll-view>

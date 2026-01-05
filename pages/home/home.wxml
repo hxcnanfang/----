@@ -1,0 +1,283 @@
+<!-- 首页 - 大厂级品质设计（AI场景化推荐 + 动态交互） -->
+
+<view class="home-container">
+
+  <!-- 背景与遮罩 -->
+  <image 
+    src="{{currentBannerImg}}" 
+    mode="aspectFill" 
+    class="immersive-bg"
+  ></image>
+  <view class="immersive-mask"></view>
+
+  <!-- 自定义沉浸式导航栏 -->
+  <view class="custom-navbar {{navbarWhite ? 'navbar-white' : 'navbar-transparent'}}">
+    <view class="navbar-content">
+      <view class="navbar-left">
+        <text class="location-icon">◉</text>
+        <text class="location-text">金路智慧工业园</text>
+      </view>
+      <view class="identity-capsule {{identityMode}}" bindtap="toggleIdentity">
+        <text class="mode-icon">{{identityMode === 'neighbor' ? '🏠' : '🏭'}}</text>
+        <text class="mode-label">{{identityMode === 'neighbor' ? '邻居模式' : '采购模式'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮搜索框 -->
+  <view class="search-wrapper">
+    <view class="search-box" bindtap="handleSearch">
+      <text class="search-placeholder">{{searchText}}</text>
+      <view class="search-btn" style="background: {{searchBtnColor}}">搜索</view>
+    </view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y type="list" bindscroll="handleScroll" scroll-with-animation>
+    <view class="content">
+
+      <!-- 🎯 动态模块渲染（根据 renderList 顺序） -->
+      <!-- 🔥 关键修复 1：显式声明 wx:for-item="item" -->
+      <block wx:for="{{renderList}}" wx:for-item="item" wx:key="block_key">
+        
+        <!-- Banner模块 -->
+        <swiper 
+          wx:if="{{item.type === 'banner'}}"
+          class="banner-swiper"
+          indicator-dots="{{false}}"
+          autoplay="{{!bannerPaused}}"
+          interval="3000"
+          duration="600"
+          bindchange="onBannerChange"
+          bindtouchstart="pauseBanner"
+          bindtouchend="resumeBanner"
+        >
+          <swiper-item 
+            wx:for="{{item.data}}" 
+            wx:key="id" 
+            wx:for-item="banner" 
+            class="banner-item" 
+            bindtap="handleBannerTap" 
+            data-route="{{banner.route}}"
+          >
+            <!-- 轮播图只显示文字内容，图片由背景层统一显示 -->
+            <view class="banner-content">
+              <text class="banner-text">{{banner.title || banner.text}}</text>
+              <text class="banner-subtitle" wx:if="{{banner.subtitle}}">{{banner.subtitle}}</text>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <!-- 📢 滚动公告（在 banner 后显示） -->
+        <view wx:if="{{item.type === 'banner'}}" class="notice-marquee">
+          <text class="marquee-icon">🔈</text>
+          <swiper
+            class="marquee-swiper"
+            vertical
+            autoplay
+            circular
+            interval="3000"
+            duration="300"
+            display-multiple-items="1"
+          >
+            <swiper-item wx:for="{{noticeMessages}}" wx:key="*this" wx:for-item="msg" class="marquee-item">
+              <text class="marquee-text">{{msg}}</text>
+            </swiper-item>
+          </swiper>
+        </view>
+
+        <!-- 金刚区模块 -->
+        <view wx:if="{{item.type === 'kong'}}" class="kong-grid">
+          <view 
+            class="kong-item {{pressedItem === kongIndex ? 'kong-item-pressed' : ''}}"
+            wx:for="{{item.data}}"
+            wx:key="id"
+            wx:for-item="kong"
+            wx:for-index="kongIndex"
+            bindtouchstart="handleKongPress"
+            bindtouchend="handleKongRelease"
+            bindtap="handleKongTap"
+            data-index="{{kongIndex}}"
+            data-route="{{kong.route}}"
+          >
+            <view class="kong-icon-wrapper {{kong.badge ? 'kong-with-badge' : ''}}">
+              <text class="kong-icon" style="background: {{kong.color}}">{{kong.icon}}</text>
+              <view class="kong-badge" wx:if="{{kong.badge}}">{{kong.badge}}</view>
+            </view>
+            <text class="kong-label">{{kong.name}}</text>
+          </view>
+        </view>
+
+        <!-- AI推荐模块 -->
+        <view wx:if="{{item.type === 'ai'}}" class="ai-recommend">
+          <view class="ai-banner" style="background: {{item.data.gradient}}">
+            <view class="ai-content">
+              <text class="ai-emoji">{{item.data.emoji}}</text>
+              <text class="ai-text">{{item.data.text}}</text>
+            </view>
+            <view class="ai-button" bindtap="handleAiRecommend">
+              {{item.data.buttonText}}
+            </view>
+          </view>
+        </view>
+
+        <!-- Bento磁贴模块 -->
+        <view wx:if="{{item.type === 'bento'}}" class="bento-grid">
+          <!-- 左侧大卡 (B1) -->
+          <view class="bento-large" bindtap="navigateToPage" data-route="{{item.data.main.route}}">
+            <image src="{{item.data.main.imageUrl}}" class="bento-image" lazy-load mode="aspectFill"></image>
+            <view class="bento-overlay"></view>
+            <view class="bento-content">
+              <text class="bento-title">{{item.data.main.title}}</text>
+              <text class="bento-sub">{{item.data.main.subtitle}}</text>
+            </view>
+          </view>
+
+          <!-- 右侧小卡 (B2 & B3) -->
+          <block wx:for="{{item.data.section}}" wx:key="id" wx:for-item="section">
+            <view class="bento-small" bindtap="navigateToPage" data-route="{{section.route}}">
+              <view class="bento-card" style="background: #fff;">
+                <text class="bento-small-emoji" style="font-size:40rpx;">{{section.emoji}}</text>
+                <text class="bento-small-label" style="font-size:26rpx; font-weight:bold; margin-top:10rpx;">{{section.label}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+
+        <!-- 异形四宫格模块（core_grid） -->
+        <view wx:if="{{item.type === 'core_grid'}}" class="bento-grid">
+          <!-- 左侧大卡 -->
+          <view class="bento-large" bindtap="navigateToPage" data-route="{{item.data.left.route}}">
+            <image src="{{item.data.left.image}}" class="bento-image" lazy-load mode="aspectFill"></image>
+            <view class="bento-overlay"></view>
+            <view class="bento-content">
+              <text class="bento-title">{{item.data.left.title}}</text>
+            </view>
+          </view>
+
+          <!-- 右侧上卡 -->
+          <view class="bento-small bento-small-top" bindtap="navigateToPage" data-route="{{item.data.rightTop.route}}">
+            <image src="{{item.data.rightTop.image}}" class="bento-image" lazy-load mode="aspectFill"></image>
+            <view class="bento-overlay"></view>
+            <view class="bento-content">
+              <text class="bento-title">{{item.data.rightTop.title}}</text>
+            </view>
+          </view>
+
+          <!-- 右侧下卡 -->
+          <view class="bento-small bento-small-bottom" bindtap="navigateToPage" data-route="{{item.data.rightBottom.route}}">
+            <image src="{{item.data.rightBottom.image}}" class="bento-image" lazy-load mode="aspectFill"></image>
+            <view class="bento-overlay"></view>
+            <view class="bento-content">
+              <text class="bento-title">{{item.data.rightBottom.title}}</text>
+            </view>
+          </view>
+        </view>
+
+      </block>
+
+      <!-- === 板块三：企业动态 (宽屏·暖色·生活纪实) === -->
+      <view class="section-container section-news">
+        <view class="section-header" bindtap="goToNewsList">
+          <view class="header-left">
+            <view class="blue-line"></view>
+            <text class="title">企业动态</text>
+          </view>
+          <view class="header-right">
+            <text class="more-text">查看更多</text>
+            <text class="arrow">></text>
+          </view>
+        </view>
+
+        <swiper 
+          class="dynamic-swiper" 
+          display-multiple-items="2.2" 
+          next-margin="20rpx"
+          autoplay="{{newsAutoplay}}"
+          interval="4500"
+          duration="400"
+          circular
+        >
+          <block wx:for="{{newsList}}" wx:key="id">
+            <swiper-item class="swiper-item-wrapper">
+              <view class="news-card" bindtap="goToNewsDetail" data-id="{{item.id}}">
+                <image src="{{item.image}}" mode="aspectFill" class="card-bg"></image>
+                <view class="gradient-mask"></view>
+                <view class="card-content">
+                  <view class="news-tag {{item.typeClass}}">{{item.tag}}</view>
+                  <view class="news-title">{{item.title}}</view>
+                  <view class="news-date">{{item.date}}</view>
+                </view>
+                <view class="icon-circle">
+                  <text class="play-icon">▶</text>
+                </view>
+              </view>
+            </swiper-item>
+          </block>
+        </swiper>
+      </view>
+
+      <!-- === 板块四：产品展示 (瀑布流·冷色·实力展示) === -->
+      <view class="section-container product-section">
+        <view class="section-header">
+          <view class="header-left">
+            <view class="blue-line"></view>
+            <text class="title">核心产品</text>
+          </view>
+          <view class="header-right">
+            <text class="more-text">全部产品</text>
+            <text class="arrow">></text>
+          </view>
+        </view>
+
+        <view class="product-grid">
+          <block wx:for="{{productList}}" wx:key="id">
+            <view class="product-card" bindtap="previewProductImage" data-id="{{item.id}}" data-image="{{item.image}}">
+              <view class="img-box">
+                <image src="{{item.image}}" mode="aspectFit" class="prod-img" lazy-load binderror="onProductImgError" data-id="{{item.id}}"></image>
+                <view class="img-placeholder" wx:if="{{!item.image}}">
+                  <text class="placeholder-text">{{item.name}}</text>
+                </view>
+                <view class="sold-out-mask" wx:if="{{item.stock === 0}}">售罄</view>
+              </view>
+
+              <view class="prod-info">
+                <view class="prod-name">{{item.name}}</view>
+
+                <view class="stock-row">
+                  <text class="stock-text">库存 {{item.stock || 0}}</text>
+                </view>
+
+                <view class="prod-bottom">
+                  <view class="price-box">
+                    <text class="price-symbol">¥</text>
+                    <text class="price-value">{{item.price || '--'}}</text>
+                  </view>
+                  <view class="cart-btn {{item.stock === 0 ? 'disabled' : ''}}" catchtap="addToCart" data-id="{{item.id}}">
+                    <text class="cart-text">＋</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+
+        <view class="page-footer">
+          <view class="footer-divider">
+            <view class="line"></view>
+            <view class="logo-text">· 金路智慧工场 ·</view>
+            <view class="line"></view>
+          </view>
+          <view class="footer-slogan">科技成就工业之美</view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{!hasData && !loading}}" class="empty-state">
+        <text class="empty-icon">📦</text>
+        <text class="empty-text">暂无数据</text>
+        <view class="empty-btn" bindtap="forceReload">刷新试试</view>
+      </view>
+
+    </view>
+  </scroll-view>
+</view>

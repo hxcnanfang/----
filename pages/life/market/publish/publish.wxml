@@ -1,0 +1,12 @@
+<!-- 发布二手信息 -->
+<navigation-bar title="发布二手" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="form-row"><text class="label">标题</text><input class="input" placeholder="例如：显示器 27寸" bindinput="iTitle"/></view>
+    <view class="form-row"><text class="label">价格(¥)</text><input class="input" type="number" placeholder="例如：500" bindinput="iPrice"/></view>
+    <view class="form-row"><text class="label">城市</text><input class="input" placeholder="例如：闵行" bindinput="iCity"/></view>
+    <view class="form-row"><text class="label">联系方式</text><input class="input" placeholder="手机号/微信号" bindinput="iContact"/></view>
+    <view class="form-row"><text class="label">补充描述</text><textarea class="textarea" placeholder="成色、配件、保修等" bindinput="iDesc"></textarea></view>
+    <button type="primary" bindtap="submit">发布</button>
+  </view>
+</scroll-view>

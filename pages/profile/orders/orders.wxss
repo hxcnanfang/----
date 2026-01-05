@@ -1,0 +1,7 @@
+@import "../../home/home.wxss";
+.tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px }
+.tab-item{ padding:8px 12px; border:1px solid #eee; border-radius:999px; font-size:13px; color:#333 }
+.tab-item.active{ background:#07C160; color:#fff; border-color:#07C160 }
+.order-card{ background:#fff; border:1px solid #eee; border-radius:12px; padding:12px; margin-bottom:12px }
+.order-title{ font-weight:600; color:#222 }
+.order-meta{ color:#999; font-size:12px; margin-top:4px }

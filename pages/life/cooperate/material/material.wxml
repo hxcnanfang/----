@@ -1,0 +1,8 @@
+<navigation-bar title="📦 物料协作/帮忙" color="black" background="#FFF"></navigation-bar>
+<view class="page">
+  <view class="card">
+    <view class="title">物料协作/帮忙</view>
+    <view class="sub">为生产服务 · 上下游协同</view>
+    <view class="placeholder">功能占位：物料互助 / 调拨 / 需求发布</view>
+  </view>
+</view>

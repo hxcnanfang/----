@@ -1,0 +1,75 @@
+<navigation-bar title="园区改进建议" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="suggest-container">
+    <view class="card">
+      <view class="card-title">定位与说明</view>
+      <view class="card-desc">
+        <view>用于收集员工及相关人员对园区管理、工作流程及环境改善的合理化建议，作为内部评估与改进参考。</view>
+        <view class="warn">这是“建议系统”，不是“表决系统”。</view>
+        <view class="note">欢迎提出合理化建议，经评估后将作为改进参考。</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">建议范围</view>
+      <view class="list">
+        <view>• 工作流程优化</view>
+        <view>• 设备 / 环境改善</view>
+        <view>• 园区管理优化</view>
+        <view>• 福利与制度建议（参考性质）</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">不接收内容</view>
+      <view class="list forbid">
+        <view>• 情绪性发言、人身攻击</view>
+        <view>• 重复刷屏</view>
+        <view>• 与园区无关的议题</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">用户规则</view>
+      <view class="list">
+        <view>• 所有注册用户可提交</view>
+        <view>• 提交内容不公开</view>
+        <view>• 不展示是否被采纳</view>
+        <view>• 不进行用户间互动</view>
+        <view>• 一经采纳，将向提出者发放福利或积分（私下通知）</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">提交建议</view>
+      <view class="form">
+        <view class="form-row">
+          <text class="label">建议类型</text>
+          <picker mode="selector" range="{{typeOptions}}" bindchange="onTypeChange">
+            <view class="picker">{{form.type || '请选择（必选）'}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <text class="label">建议内容</text>
+          <textarea class="textarea" placeholder="请描述建议、痛点、预期效果" bindinput="onDesc" />
+        </view>
+        <button type="primary" bindtap="submit">提交</button>
+      </view>
+      <view class="note">所有建议将统一评估，未采纳不另行说明。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">内部处理原则</view>
+      <view class="list">
+        <view>• 管理员统一查看</view>
+        <view>• 可标记：已阅读 / 已记录 / 已采纳（内部）</view>
+        <view>• 采纳与否不对用户展示，可用于内部会议或决策</view>
+      </view>
+      <view class="list forbid">
+        <view>禁止公开投票、评论互动，不作为承诺改进依据</view>
+      </view>
+    </view>
+
+    <view class="bottom-note">单向提交 · 后台评估 · 无社交属性 · 无情绪引导</view>
+  </view>
+</scroll-view>

@@ -1,0 +1,16 @@
+<!-- 售后服务 -->
+<navigation-bar title="售后服务" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="section-header">
+      <text class="section-title">我的售后工单</text>
+      <button size="mini" bindtap="newTicket">发起售后</button>
+    </view>
+    <block wx:for="{{tickets}}" wx:key="id">
+      <view class="ticket-card">
+        <view class="ticket-title">{{item.title}}</view>
+        <view class="ticket-meta">{{item.time}} · {{item.status}}</view>
+      </view>
+    </block>
+  </view>
+</scroll-view>

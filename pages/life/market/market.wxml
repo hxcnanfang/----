@@ -1,0 +1,33 @@
+<!-- 二手置换广场 -->
+<navigation-bar title="二手置换" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="search" bindtap="goPublish"><text class="search-icon">🔍</text><text class="search-placeholder">搜索/发布二手信息</text></view>
+    <view class="section-header">
+      <text class="section-title">最新发布</text>
+      <button size="mini" bindtap="goPublish">发布</button>
+    </view>
+    <view class="waterfall">
+      <view class="wf-col">
+        <block wx:for="{{leftList}}" wx:key="id">
+          <view class="wf-card">
+            <image class="wf-img" mode="widthFix" src="{{item.pic}}"/>
+            <view class="wf-name">{{item.title}}</view>
+            <view class="wf-meta">¥{{item.price}} · {{item.city}}</view>
+            <button size="mini" bindtap="contact">私信联系</button>
+          </view>
+        </block>
+      </view>
+      <view class="wf-col">
+        <block wx:for="{{rightList}}" wx:key="id">
+          <view class="wf-card">
+            <image class="wf-img" mode="widthFix" src="{{item.pic}}"/>
+            <view class="wf-name">{{item.title}}</view>
+            <view class="wf-meta">¥{{item.price}} · {{item.city}}</view>
+            <button size="mini" bindtap="contact">私信联系</button>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</scroll-view>

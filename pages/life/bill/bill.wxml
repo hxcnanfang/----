@@ -1,0 +1,13 @@
+<!-- 生活缴费 -->
+<navigation-bar title="生活缴费" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="form-row"><text class="label">缴费类型</text>
+      <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="input">{{types[typeIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-row"><text class="label">户号</text><input class="input" placeholder="输入水/电/燃气户号" bindinput="iAccount"/></view>
+    <button type="primary" bindtap="queryPay">查询并缴费</button>
+  </view>
+</scroll-view>

@@ -1,0 +1,4 @@
+<view style="padding: 20px;">
+  <text style="font-size: 24px; color: #0056b3;">✅ 小程序可以启动</text>
+  <text style="display: block; margin-top: 20px; color: #666;">如果你看到这个页面，说明基础框架没问题。</text>
+</view>

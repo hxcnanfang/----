@@ -1,0 +1,13 @@
+<!-- 地址管理 -->
+<navigation-bar title="地址管理" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="addr-card">
+        <view class="addr-name">{{item.name}} {{item.phone}}</view>
+        <view class="addr-line">{{item.city}} {{item.detail}}</view>
+      </view>
+    </block>
+    <button type="primary" bindtap="add">新增地址（占位）</button>
+  </view>
+</scroll-view>

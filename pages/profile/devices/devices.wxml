@@ -1,0 +1,13 @@
+<!-- 我的设备（金路智云） -->
+<navigation-bar title="我的设备" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <block wx:for="{{devices}}" wx:key="id">
+      <view class="dev-card">
+        <view class="dev-name">{{item.name}}</view>
+        <view class="dev-meta">序列号：{{item.sn}} · 状态：{{item.status}}</view>
+        <button size="mini" bindtap="view">远程监控（占位）</button>
+      </view>
+    </block>
+  </view>
+</scroll-view>

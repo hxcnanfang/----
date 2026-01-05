@@ -1,0 +1,262 @@
+<!-- 商城页面 - 4大类商品中心 -->
+<view class="store-container">
+  <!-- 顶部搜索栏 -->
+  <view class="top-navbar">
+    <view class="navbar-search" bindtap="handleSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索商品...</text>
+    </view>
+    <view class="navbar-cart" bindtap="goCart">
+      <text class="cart-icon">🛒</text>
+      <text class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</text>
+    </view>
+  </view>
+
+  <!-- 4大Tab切换栏（吸顶） -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 'product' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="product"
+    >
+      <text class="tab-text">产品</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'consumable' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="consumable"
+    >
+      <text class="tab-text">耗材或配套</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'oem' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="oem"
+    >
+      <text class="tab-text">原厂配件</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'points' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="points"
+    >
+      <text class="tab-text">积分兑换</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-wrapper">
+    <!-- 产品Tab -->
+    <view class="two-column-layout" wx:if="{{activeTab === 'product'}}">
+      <scroll-view class="category-sidebar" scroll-y>
+        <view 
+          class="category-item {{activeProductCategory === item.id ? 'active' : ''}}" 
+          wx:for="{{productCategories}}" 
+          wx:key="id"
+          bindtap="selectCategory"
+          data-type="Product"
+          data-id="{{item.id}}"
+        >
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+      <scroll-view class="goods-content" scroll-y>
+        <view class="goods-list">
+          <view class="goods-item" wx:for="{{filteredProducts}}" wx:key="id">
+            <view class="goods-image" style="background: {{item.image}}"></view>
+            <view class="goods-info">
+              <text class="goods-name">{{item.name}}</text>
+              <text class="goods-spec">{{item.spec}}</text>
+              <view class="goods-bottom">
+                <view class="price-box">
+                  <text class="price-symbol">¥</text>
+                  <text class="price-value">{{item.price}}</text>
+                </view>
+                <view class="action-btns">
+                  <view 
+                    class="cart-btn" 
+                    bindtap="addToCart" 
+                    data-id="{{item.id}}" 
+                    data-name="{{item.name}}"
+                    data-price="{{item.price}}"
+                  >
+                    <text class="cart-btn-icon">🛒</text>
+                  </view>
+                  <view 
+                    class="buy-btn" 
+                    bindtap="buyNow" 
+                    data-id="{{item.id}}" 
+                    data-name="{{item.name}}"
+                    data-action="quote"
+                  >
+                    <text class="buy-btn-text">询价</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 耗材或配套Tab -->
+    <view class="two-column-layout" wx:if="{{activeTab === 'consumable'}}">
+      <scroll-view class="category-sidebar" scroll-y>
+        <view 
+          class="category-item {{activeConsumableCategory === item.id ? 'active' : ''}}" 
+          wx:for="{{consumableCategories}}" 
+          wx:key="id"
+          bindtap="selectCategory"
+          data-type="Consumable"
+          data-id="{{item.id}}"
+        >
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+      <scroll-view class="goods-content" scroll-y>
+        <view class="goods-list">
+          <view class="goods-item" wx:for="{{filteredConsumables}}" wx:key="id">
+            <view class="goods-image" style="background: {{item.image}}"></view>
+            <view class="goods-info">
+              <text class="goods-name">{{item.name}}</text>
+              <text class="goods-spec">{{item.spec}}</text>
+              <view class="goods-bottom">
+                <view class="price-box">
+                  <text class="price-symbol">¥</text>
+                  <text class="price-value">{{item.price}}</text>
+                </view>
+                <view class="action-btns">
+                  <view class="cart-btn" bindtap="addToCart" data-id="{{item.id}}" data-name="{{item.name}}" data-price="{{item.price}}">
+                    <text class="cart-btn-icon">🛒</text>
+                  </view>
+                  <view class="buy-btn" bindtap="buyNow" data-id="{{item.id}}" data-name="{{item.name}}" data-action="buy">
+                    <text class="buy-btn-text">购买</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 原厂配件Tab（易损件） -->
+    <view class="two-column-layout" wx:if="{{activeTab === 'oem'}}">
+      <scroll-view class="category-sidebar" scroll-y>
+        <view 
+          class="category-item {{activeOemCategory === item.id ? 'active' : ''}}" 
+          wx:for="{{oemCategories}}" 
+          wx:key="id"
+          bindtap="selectCategory"
+          data-type="Oem"
+          data-id="{{item.id}}"
+        >
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </scroll-view>
+      <scroll-view class="goods-content" scroll-y>
+        <view class="goods-list">
+          <view class="goods-item" wx:for="{{filteredOemParts}}" wx:key="id">
+            <view class="goods-image" style="background: {{item.image}}"></view>
+            <view class="goods-info">
+              <text class="goods-name">{{item.name}}</text>
+              <text class="goods-spec">{{item.spec}}</text>
+              <view class="goods-bottom">
+                <view class="price-box">
+                  <text class="price-symbol">¥</text>
+                  <text class="price-value">{{item.price}}</text>
+                </view>
+                <view class="action-btns">
+                  <view class="cart-btn" bindtap="addToCart" data-id="{{item.id}}" data-name="{{item.name}}" data-price="{{item.price}}">
+                    <text class="cart-btn-icon">🛒</text>
+                  </view>
+                  <view class="buy-btn" bindtap="buyNow" data-id="{{item.id}}" data-name="{{item.name}}" data-action="buy">
+                    <text class="buy-btn-text">购买</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 积分兑换Tab - 瀑布流（劳保用品） -->
+    <scroll-view class="waterfall-wrapper" scroll-y wx:if="{{activeTab === 'points'}}">
+      <view class="waterfall-container">
+        <view class="waterfall-column">
+          <view class="waterfall-item" wx:for="{{pointsLeft}}" wx:key="id">
+            <view class="item-image" style="background: {{item.image}}; height: {{item.h}}px;"></view>
+            <view class="item-info">
+              <text class="item-name">{{item.name}}</text>
+              <view class="item-price">
+                <text class="points-value">{{item.points}}积分</text>
+              </view>
+              <view class="redeem-btn" bindtap="redeemItem" data-id="{{item.id}}" data-name="{{item.name}}" data-points="{{item.points}}">
+                <text>立即兑换</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="waterfall-column">
+          <view class="waterfall-item" wx:for="{{pointsRight}}" wx:key="id">
+            <view class="item-image" style="background: {{item.image}}; height: {{item.h}}px;"></view>
+            <view class="item-info">
+              <text class="item-name">{{item.name}}</text>
+              <view class="item-price">
+                <text class="points-value">{{item.points}}积分</text>
+              </view>
+              <view class="redeem-btn" bindtap="redeemItem" data-id="{{item.id}}" data-name="{{item.name}}" data-points="{{item.points}}">
+                <text>立即兑换</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 固定底部购物车条 -->
+  <view class="cart-bar">
+    <view class="cart-bar-left" bindtap="goCart">
+      <text class="cart-bar-icon">🛒</text>
+      <view class="cart-bar-info">
+        <text class="cart-bar-total">¥{{cartTotalPrice}}</text>
+        <text class="cart-bar-sub">共 {{cartTotalQty}} 件</text>
+      </view>
+    </view>
+    <view class="cart-bar-btn" bindtap="goCart">
+      <text>查看购物车</text>
+    </view>
+  </view>
+
+  <!-- 购物车侧滑面板 -->
+  <view class="cart-mask" wx:if="{{cartVisible}}" bindtap="closeCart"></view>
+  <view class="cart-panel" wx:if="{{cartVisible}}">
+    <view class="cart-panel-header">
+      <text>购物车</text>
+      <text class="cart-close" bindtap="closeCart">×</text>
+    </view>
+    <scroll-view class="cart-list" scroll-y>
+      <view class="cart-item" wx:for="{{cartItems}}" wx:key="id">
+        <view class="ci-name">{{item.name}}</view>
+        <view class="ci-ctrl">
+          <text class="ci-price">¥{{item.price}}</text>
+          <view class="ci-qty">
+            <text class="qty-btn" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="-1">-</text>
+            <text class="qty-num">{{item.quantity}}</text>
+            <text class="qty-btn" bindtap="changeQuantity" data-id="{{item.id}}" data-delta="1">+</text>
+          </view>
+        </view>
+      </view>
+      <view class="cart-empty" wx:if="{{!cartItems.length}}">购物车空空如也</view>
+    </scroll-view>
+    <view class="cart-panel-footer">
+      <view class="cp-summary">
+        <text class="cp-label">合计</text>
+        <text class="cp-value">¥{{cartTotalPrice}}</text>
+      </view>
+      <view class="cp-btn" bindtap="checkout">去结算</view>
+    </view>
+  </view>
+</view>

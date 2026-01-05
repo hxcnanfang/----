@@ -1,0 +1,41 @@
+<navigation-bar title="核心产品" back="{{true}}"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- B2B产品展厅标题 -->
+    <view class="section-header">
+      <text class="section-title">金路核心设备系列</text>
+      <text class="section-desc">专业级工业设备，为您的生产保驾护航</text>
+    </view>
+
+    <!-- 产品系列列表 -->
+    <view class="product-list">
+      <view 
+        class="product-card" 
+        wx:for="{{deviceSeries}}" 
+        wx:key="id"
+        bindtap="goProductDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="product-cover" style="background: {{item.cover}}">
+          <text class="product-model">{{item.model}}</text>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.desc}}</text>
+          <view class="product-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+          <view class="product-action">
+            <text class="action-btn">获取报价 →</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部咨询提示 -->
+    <view class="bottom-tip">
+      <text class="tip-icon">📞</text>
+      <text class="tip-text">如需了解详细参数或定制方案，请联系我们的专业顾问</text>
+    </view>
+  </view>
+</scroll-view>

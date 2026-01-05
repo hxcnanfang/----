@@ -1,0 +1,4 @@
+@import "../../home/home.wxss";
+.dev-card{ background:#fff; border:1px solid #eee; border-radius:12px; padding:12px; margin-bottom:12px }
+.dev-name{ font-weight:600; color:#222 }
+.dev-meta{ color:#666; font-size:12px; margin:4px 0 8px }

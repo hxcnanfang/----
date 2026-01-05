@@ -1,0 +1,39 @@
+@import "../home/home.wxss";
+
+.feeds .tabs { display: flex; gap: 10px; margin: 8px 0 12px; position: sticky; top: 0; z-index: 1; }
+.feeds .tab-item { padding: 8px 12px; border: 1px solid #eee; border-radius: 999px; font-size: 13px; color: #333; background: #fff; }
+.feeds .tab-item.active { background: #07C160; color: #fff; border-color: #07C160; }
+
+/* 公司要闻 */
+.news-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 12px; position: relative; }
+.news-title { font-size: 16px; font-weight: 600; color: #222; }
+.news-meta { color: #999; font-size: 12px; margin-top: 4px; }
+.news-excerpt { color: #444; font-size: 13px; margin-top: 8px; line-height: 1.6; }
+
+/* 发货实况 */
+.ship-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 12px; position: relative; }
+.ship-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.ship-model { font-weight: 600; color: #222; }
+.ship-date { color: #999; font-size: 12px; }
+.ship-row { display: flex; justify-content: space-between; color: #444; font-size: 13px; margin-bottom: 8px; }
+.ship-media { overflow: hidden; border-radius: 10px; }
+.ship-image { width: 100%; height: 180px; background: #f6f7f9; }
+.ship-video { width: 100%; height: 200px; background: #000; }
+
+/* 平台活动 */
+.event-card { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+.event-poster { width: 100%; height: 160px; }
+.event-info { padding: 10px 12px; }
+.event-title { font-weight: 600; color: #222; }
+.event-time { color: #999; font-size: 12px; margin-top: 4px; }
+
+/* 身份角标 */
+.role-badge { position: absolute; top: -8px; left: 12px; padding: 2px 6px; border-radius: 4px; font-size: 11px; color: #fff; }
+.role-badge.official { background: #0056b3; }
+.role-badge.merchant { background: #07C160; }
+.role-badge.user { background: #999; }
+
+/* 动作区样式 */
+.feed-actions { margin-top: 10px; display: flex; gap: 8px; }
+.action-btn { padding: 6px 10px; border: 1px solid #eee; border-radius: 16px; font-size: 12px; color: #333; background: #fff; }
+.action-btn.primary { background: linear-gradient(135deg, #0056b3 0%, #004494 100%); color: #fff; border-color: transparent; }

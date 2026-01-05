@@ -1,0 +1,5 @@
+@import "../../home/home.wxss";
+.menu-list{ display:flex; flex-direction:column; gap:12px; margin-top:8px }
+.menu-item{ background:#fff; border:1px solid #eee; border-radius:12px; padding:12px; display:flex; align-items:center; justify-content:space-between }
+.menu-name{ font-weight:600; color:#222 }
+.menu-meta{ color:#666; font-size:12px }

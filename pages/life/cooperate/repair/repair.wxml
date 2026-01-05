@@ -1,0 +1,8 @@
+<navigation-bar title="🔧 维修/安装协作" color="black" background="#FFF"></navigation-bar>
+<view class="page">
+  <view class="card">
+    <view class="title">维修/安装协作</view>
+    <view class="sub">为生产服务 · 上下游协同</view>
+    <view class="placeholder">功能占位：发布协作需求 / 接单 / 进度</view>
+  </view>
+</view>

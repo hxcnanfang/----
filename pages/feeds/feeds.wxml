@@ -1,0 +1,74 @@
+<!-- 动态 Feeds -->
+<navigation-bar title="📰 动态" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container feeds">
+    <!-- 顶部 Tab -->
+    <view class="tabs">
+      <view class="tab-item {{activeTab==='news'?'active':''}}" data-key="news" bindtap="switchTab">公司要闻</view>
+      <view class="tab-item {{activeTab==='ship'?'active':''}}" data-key="ship" bindtap="switchTab">发货实况</view>
+      <view class="tab-item {{activeTab==='events'?'active':''}}" data-key="events" bindtap="switchTab">平台活动</view>
+    </view>
+
+    <!-- 公司要闻（含身份角标与动作） -->
+    <view wx:if="{{activeTab==='news'}}">
+      <block wx:for="{{newsList}}" wx:key="id">
+        <view class="news-card">
+          <view class="role-badge {{item.role}}">【{{item.roleLabel}}】</view>
+          <view class="news-title" data-id="{{item.id}}" bindtap="openArticle">{{item.title}}</view>
+          <view class="news-meta">{{item.category}} · {{item.date}}</view>
+          <view class="news-excerpt">{{item.excerpt}}</view>
+          <view class="feed-actions">
+            <view class="action-btn primary" bindtap="openArticle" data-id="{{item.id}}">查看案例</view>
+            <view class="action-btn" bindtap="handleConsult">咨询</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 发货实况（含身份角标与动作） -->
+    <view wx:elif="{{activeTab==='ship'}}">
+      <block wx:for="{{shipFeeds}}" wx:key="id">
+        <view class="ship-card">
+          <view class="role-badge {{item.role}}">【{{item.roleLabel}}】</view>
+          <view class="ship-head">
+            <text class="ship-model">{{item.model}}</text>
+            <text class="ship-date">{{item.date}}</text>
+          </view>
+          <view class="ship-row">
+            <text class="ship-customer">客户：{{item.customer}}</text>
+            <text class="ship-dest">目的地：{{item.dest}}</text>
+          </view>
+          <view class="ship-media">
+            <block wx:if="{{item.type==='image'}}">
+              <image mode="aspectFill" class="ship-image" src="{{item.cover}}" data-urls="{{item.images}}" bindtap="previewShipImage" />
+            </block>
+            <block wx:elif="{{item.type==='video'}}">
+              <video class="ship-video" src="{{item.video}}" poster="{{item.cover}}" controls></video>
+            </block>
+          </view>
+          <view class="feed-actions">
+            <view class="action-btn primary" bindtap="goStoreTab">查看商品</view>
+            <view class="action-btn" bindtap="handleConsult">咨询</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 平台活动（补充动作） -->
+    <view wx:else>
+      <block wx:for="{{eventList}}" wx:key="id">
+        <view class="event-card" data-id="{{item.id}}" bindtap="openEvent">
+          <image mode="aspectFill" class="event-poster" src="{{item.poster}}" />
+          <view class="event-info">
+            <view class="event-title">{{item.title}}</view>
+            <view class="event-time">{{item.time}}</view>
+          </view>
+          <view class="feed-actions">
+            <view class="action-btn" bindtap="handleConsult">咨询</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+  </view>
+</scroll-view>

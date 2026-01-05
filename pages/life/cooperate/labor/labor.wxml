@@ -1,0 +1,8 @@
+<navigation-bar title="🤝 临时用工/发布需求" color="black" background="#FFF"></navigation-bar>
+<view class="page">
+  <view class="card">
+    <view class="title">临时用工/发布需求</view>
+    <view class="sub">为生产服务 · 上下游协同</view>
+    <view class="placeholder">功能占位：岗位发布 / 人员应答 / 状态跟踪</view>
+  </view>
+</view>

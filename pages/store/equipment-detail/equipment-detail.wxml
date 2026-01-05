@@ -1,0 +1,54 @@
+<!-- 设备详情 -->
+<navigation-bar title="{{product.name || '设备详情'}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container equip-detail">
+    <!-- 图集 -->
+    <swiper class="gallery" indicator-dots autoplay circular interval="4000">
+      <block wx:for="{{product.images}}" wx:key="*this">
+        <swiper-item>
+          <image class="gallery-img" mode="aspectFill" src="{{item}}" />
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <!-- 3D 预览（占位：视频） -->
+    <view class="section">
+      <view class="section-title">3D 预览</view>
+      <video class="three-video" src="{{product.video}}" poster="{{product.images[0]}}" controls></video>
+    </view>
+
+    <!-- 技术参数 -->
+    <view class="section">
+      <view class="section-title">技术参数</view>
+      <view class="specs">
+        <block wx:for="{{product.specs}}" wx:key="k">
+          <view class="spec-row">
+            <text class="spec-k">{{item.k}}</text>
+            <text class="spec-v">{{item.v}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 应用案例 -->
+    <view class="section">
+      <view class="section-title">应用案例</view>
+      <view class="cases">
+        <block wx:for="{{product.cases}}" wx:key="id">
+          <view class="case-card">
+            <view class="case-name">{{item.name}}</view>
+            <view class="case-desc">{{item.desc}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 底部按钮占位 -->
+    <view style="height:64px"></view>
+  </view>
+</scroll-view>
+
+<!-- 固定底栏 -->
+<view class="bottom-bar">
+  <button type="primary" class="cta" bindtap="contactSales">联系销售顾问</button>
+</view>

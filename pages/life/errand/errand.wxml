@@ -1,0 +1,31 @@
+<!-- 跑腿服务 -->
+<navigation-bar title="跑腿服务" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <view class="tabs">
+      <view class="tab-item {{active==='publish'?'active':''}}" data-k="publish" bindtap="switchTab">发布需求</view>
+      <view class="tab-item {{active==='list'?'active':''}}" data-k="list" bindtap="switchTab">附近订单</view>
+    </view>
+
+    <view wx:if="{{active==='publish'}}">
+      <view class="form-row"><text class="label">类型</text>
+        <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="input">{{types[typeIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-row"><text class="label">描述</text><textarea class="textarea" placeholder="例如：帮忙代买药品" bindinput="iDesc"></textarea></view>
+      <view class="form-row"><text class="label">酬金(¥)</text><input class="input" type="number" placeholder="例如：20" bindinput="iPay"/></view>
+      <button type="primary" bindtap="submit">发布</button>
+    </view>
+
+    <view wx:else>
+      <block wx:for="{{orders}}" wx:key="id">
+        <view class="order-card">
+          <view class="order-title">{{item.type}} · ¥{{item.pay}}</view>
+          <view class="order-desc">{{item.desc}}</view>
+          <button size="mini" type="primary" data-id="{{item.id}}" bindtap="takeOrder">接单</button>
+        </view>
+      </block>
+    </view>
+  </view>
+</scroll-view>

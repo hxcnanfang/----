@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "金路生活",
+  "navigationStyle": "custom",
+  "usingComponents": {},
+  "backgroundTextStyle": "light",
+  "backgroundColor": "#f5f7fa",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

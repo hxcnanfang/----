@@ -1,0 +1,12 @@
+<!-- 我的社区帖子 -->
+<navigation-bar title="我的帖子" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <block wx:for="{{posts}}" wx:key="id">
+      <view class="post-card">
+        <view class="post-title">{{item.title}}</view>
+        <view class="post-meta">{{item.time}} · {{item.status}}</view>
+      </view>
+    </block>
+  </view>
+</scroll-view>

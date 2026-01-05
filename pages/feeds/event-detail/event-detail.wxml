@@ -1,0 +1,13 @@
+<!-- 活动详情 -->
+<navigation-bar title="平台活动" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="container">
+    <image mode="widthFix" class="poster" src="{{event.poster}}" />
+    <view class="event-title">{{event.title}}</view>
+    <view class="event-time">{{event.time}}</view>
+    <view class="event-desc">{{event.desc}}</view>
+    <view class="btns">
+      <button type="primary" size="mini" bindtap="handleSignup">报名</button>
+    </view>
+  </view>
+</scroll-view>

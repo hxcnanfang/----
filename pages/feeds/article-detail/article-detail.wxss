@@ -1,0 +1,5 @@
+@import "../../home/home.wxss";
+
+.article-title{font-size:20px;font-weight:700;color:#222;margin-top:8px}
+.article-meta{color:#999;font-size:12px;margin-top:6px}
+.article-content{color:#333;line-height:1.8;margin-top:12px;white-space:pre-wrap}
